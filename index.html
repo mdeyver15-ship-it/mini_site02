@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mini site profissional — Studio Aurora. Beleza, cuidado e autoestima.">
+  <title>Studio Aurora | Mini Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #100d12;
+      --panel: #1b151e;
+      --panel-2: #241b27;
+      --text: #fff8fc;
+      --muted: #c2b3c1;
+      --accent: #e99ac0;
+      --accent-2: #f4c7dc;
+      --line: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(185,91,139,.20), transparent 42%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      display: flex; justify-content: center; padding: 34px 16px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site { width: 100%; max-width: 460px; }
+    .topline { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; color:var(--muted); font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
+    .status { display:flex; align-items:center; gap:7px; }
+    .dot { width:7px; height:7px; background:#9bd6a7; border-radius:50%; box-shadow:0 0 12px #9bd6a7; }
+    .hero {
+      position:relative; overflow:hidden; border:1px solid var(--line); border-radius:28px;
+      padding:34px 25px 27px; text-align:center;
+      background:linear-gradient(145deg, rgba(233,154,192,.16), rgba(36,27,39,.92) 58%);
+      box-shadow:0 24px 70px rgba(0,0,0,.25);
+    }
+    .hero:before { content:""; position:absolute; width:210px; height:210px; border:1px solid rgba(244,199,220,.13); border-radius:50%; top:-130px; right:-85px; }
+    .avatar {
+      width:104px; height:104px; margin:0 auto 17px; border-radius:50%;
+      display:grid; place-items:center; border:3px solid rgba(255,255,255,.8);
+      background:linear-gradient(135deg,#f4c7dc,#a95d83); color:#321b2a;
+      font-family:"Playfair Display",serif; font-size:35px; box-shadow:0 8px 30px rgba(233,154,192,.2);
+    }
+    .eyebrow { color:var(--accent-2); font-size:10px; letter-spacing:.22em; text-transform:uppercase; }
+    h1 { margin:8px 0 7px; font:600 36px/1.05 "Playfair Display",serif; }
+    .subtitle { color:var(--muted); font-size:13px; line-height:1.6; max-width:290px; margin:0 auto; }
+    .socials { display:flex; justify-content:center; gap:10px; margin-top:20px; }
+    .socials a { width:36px; height:36px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; font-size:13px; transition:.2s; }
+    .socials a:hover { background:var(--accent); color:#241520; transform:translateY(-2px); }
+    .section-label { display:flex; align-items:center; gap:12px; margin:28px 2px 13px; color:var(--muted); font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
+    .section-label:after { content:""; height:1px; flex:1; background:var(--line); }
+    .links { display:grid; gap:10px; }
+    .link {
+      display:flex; align-items:center; gap:13px; padding:15px 16px; min-height:67px;
+      background:var(--panel); border:1px solid var(--line); border-radius:17px;
+      transition:transform .2s, border-color .2s, background .2s;
+    }
+    .link:hover { transform:translateY(-2px); border-color:rgba(233,154,192,.55); background:var(--panel-2); }
+    .link.primary { color:#2b1723; background:linear-gradient(110deg,var(--accent-2),var(--accent)); border:0; }
+    .link-icon { flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:rgba(255,255,255,.08); font-size:17px; }
+    .primary .link-icon { background:rgba(65,25,48,.10); }
+    .link-copy { flex:1; }
+    .link-copy strong { display:block; font-size:13px; font-weight:700; }
+    .link-copy small { display:block; margin-top:3px; font-size:11px; opacity:.72; }
+    .arrow { font-size:18px; opacity:.7; }
+    .services { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .service { padding:17px 15px; min-height:104px; border-radius:17px; background:linear-gradient(145deg,var(--panel-2),var(--panel)); border:1px solid var(--line); }
+    .service span { display:block; color:var(--accent-2); font-size:18px; margin-bottom:12px; }
+    .service strong { font-size:12px; display:block; }
+    .service small { color:var(--muted); font-size:10px; display:block; margin-top:4px; }
+    .quote { margin-top:22px; padding:19px; border-radius:18px; background:rgba(233,154,192,.08); border:1px solid rgba(233,154,192,.18); text-align:center; }
+    .quote p { margin:0; color:#f6dce9; font:italic 16px/1.5 "Playfair Display",serif; }
+    .quote small { display:block; margin-top:8px; color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+    footer { text-align:center; padding:26px 0 8px; color:#8f818f; font-size:10px; line-height:1.8; }
+    footer strong { color:var(--muted); font-weight:600; }
+    @media (max-width:380px) { body{padding:18px 12px} .hero{padding:28px 18px 23px} h1{font-size:32px} }
+  </style>
+</head>
+<body>
+  <main class="site">
+    <div class="topline">
+      <span>Seu espaço de beleza</span>
+      <span class="status"><i class="dot"></i> Atendimento aberto</span>
+    </div>
+
+    <section class="hero">
+      <div class="avatar" aria-label="Logotipo Studio Aurora">SA</div>
+      <div class="eyebrow">Beleza • cuidado • autoestima</div>
+      <h1>Studio Aurora</h1>
+      <p class="subtitle">Realçando sua beleza com delicadeza, técnica e atenção a cada detalhe.</p>
+      <nav class="socials" aria-label="Redes sociais">
+        <!-- Troque os links abaixo pelos perfis reais -->
+        <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">♪</a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+      </nav>
+    </section>
+
+    <div class="section-label">Encontre o que procura</div>
+    <section class="links" aria-label="Links de contato">
+      <!-- Substitua o número de exemplo pelo WhatsApp do cliente: DDI + DDD + número -->
+      <a class="link primary" href="https://wa.me/5500000000000" target="_blank" rel="noopener">
+        <span class="link-icon">☏</span>
+        <span class="link-copy"><strong>Agende seu horário</strong><small>Fale comigo pelo WhatsApp</small></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="link" href="#servicos">
+        <span class="link-icon">✧</span>
+        <span class="link-copy"><strong>Conheça os serviços</strong><small>Veja o que posso fazer por você</small></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="link" href="https://instagram.com/" target="_blank" rel="noopener">
+        <span class="link-icon">◎</span>
+        <span class="link-copy"><strong>Portfólio no Instagram</strong><small>Resultados e trabalhos recentes</small></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="link" href="https://maps.google.com/" target="_blank" rel="noopener">
+        <span class="link-icon">⌖</span>
+        <span class="link-copy"><strong>Como chegar</strong><small>Veja a localização do estúdio</small></span>
+        <span class="arrow">↗</span>
+      </a>
+    </section>
+
+    <div class="section-label" id="servicos">Serviços em destaque</div>
+    <section class="services">
+      <article class="service"><span>✧</span><strong>Design de sobrancelhas</strong><small>Harmonia para o seu olhar</small></article>
+      <article class="service"><span>♡</span><strong>Henna</strong><small>Definição e preenchimento</small></article>
+      <article class="service"><span>❋</span><strong>Lash lifting</strong><small>Realce natural dos cílios</small></article>
+      <article class="service"><span>✦</span><strong>Cuidados especiais</strong><small>Atendimento personalizado</small></article>
+    </section>
+
+    <div class="quote">
+      <p>“Sua beleza, do seu jeito. Meu cuidado em cada detalhe.”</p>
+      <small>Studio Aurora</small>
+    </div>
+
+    <footer>
+      <strong>Studio Aurora</strong><br>
+      Beleza feita com carinho.<br>
+      © 2026 • Todos os direitos reservados
+    </footer>
+  </main>
+</body>
+</html>
